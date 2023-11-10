@@ -148,3 +148,22 @@ To launch the API, you can execute the 'main' method of `src/api/AutonomousCars.
 ```bash
 nuke
 ```
+
+## Setup the emulator 
+Currently, in order to broadcast positions, you need to configure `/home/victor/Documents/Cours/3a/projet_gl/AutonomousCars/src/emulator/Properties\lauchSettings.json` with the path to the correct key and certificate:
+```bash 
+        "MQTT_CERT_FILE": "path_to_the_cert/car01.pem",
+        "MQTT_KEY_FILE": "path_to_the_key/car01.key"
+```
+
+
+Another way to emulate multiple cars is to configure the car01.env and car02.env files. Simply execute the following commands in src/emulator afterward:
+
+```bash
+dotnet build 
+./bin/Debug/net8.0/AutonomousCars.Emulator --envFile=car01.env
+```
+And in another terminal:
+```bash 
+./bin/Debug/net8.0/AutonomousCars.Emulator --envFile=car02.env
+```
