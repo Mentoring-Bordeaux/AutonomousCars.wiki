@@ -173,6 +173,6 @@ MQTT_KEY_FILE=PATH-TO/car01.key
 Then simply execute the following command in src/emulator afterward:
 
 ```bash 
-dotnet run --envFile=car02.env
+dotnet run --envFile=car01.env
 ```
 
