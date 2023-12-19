@@ -143,27 +143,36 @@ Open the Rider editor, edit the project configuration, and in the 'Runtime' tab,
 /home/username/dotnet/dotnet
 ```
 
-To launch the API, you can execute the 'main' method of `src/api/AutonomousCars.Api/Program.cs``. To build the project, simply use the following command :
+To launch the API in a development mode, you can execute this command in the directory "src/api/AtunomousCars.Api". 
+
+```bash
+dotnet run --launch-profile https
+```
+
+To build the project, simply use the following command :
 
 ```bash
 nuke
 ```
 
 ## Setup the emulator 
-Currently, in order to broadcast positions, you need to configure `/home/victor/Documents/Cours/3a/projet_gl/AutonomousCars/src/emulator/Properties\lauchSettings.json` with the path to the correct key and certificate:
+
+To emulate multiple cars, you need to configure the car01.env and car02.env files with this:
+```code
+MQTT_HOST_NAME=evgns-autonomouscars-mqtt.westeurope-1.ts.eventgrid.azure.net
+MQTT_TCP_PORT=8883
+MQTT_USE_TLS=true
+MQTT_CLEAN_SESSION=true
+MQTT_CLIENT_ID=car01
+MQTT_USERNAME=car01
+MQTT_CERT_FILE=PATH-TO/car01.pem
+MQTT_KEY_FILE=PATH-TO/car01.key
+``` 
+
+
+Then simply execute the following command in src/emulator afterward:
+
 ```bash 
-        "MQTT_CERT_FILE": "path_to_the_cert/car01.pem",
-        "MQTT_KEY_FILE": "path_to_the_key/car01.key"
+dotnet run --envFile=car02.env
 ```
 
-
-Another way to emulate multiple cars is to configure the car01.env and car02.env files. Simply execute the following commands in src/emulator afterward:
-
-```bash
-dotnet build 
-./bin/Debug/net8.0/AutonomousCars.Emulator --envFile=car01.env
-```
-And in another terminal:
-```bash 
-./bin/Debug/net8.0/AutonomousCars.Emulator --envFile=car02.env
-```
